@@ -1,0 +1,161 @@
+{
+  "name": "ai-groundcheck",
+  "displayName": "AI Groundcheck — Hallucination Reducer",
+  "description": "Reduces AI agent hallucinations by validating generated code against your actual codebase. Detects hallucinated imports, fake APIs, non-existent files, and phantom symbols.",
+  "version": "0.1.0",
+  "publisher": "ai-groundcheck",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "hallucination",
+    "copilot",
+    "validation",
+    "agent",
+    "grounding"
+  ],
+  "icon": "assets/icon.png",
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiGroundcheck.scanFile",
+        "title": "AI Groundcheck: Scan Current File"
+      },
+      {
+        "command": "aiGroundcheck.scanWorkspace",
+        "title": "AI Groundcheck: Scan Workspace"
+      },
+      {
+        "command": "aiGroundcheck.clearDiagnostics",
+        "title": "AI Groundcheck: Clear Diagnostics"
+      },
+      {
+        "command": "aiGroundcheck.showReport",
+        "title": "AI Groundcheck: Show Hallucination Report"
+      },
+      {
+        "command": "aiGroundcheck.rebuildIndex",
+        "title": "AI Groundcheck: Rebuild Workspace Index"
+      },
+      {
+        "command": "aiGroundcheck.generateContext",
+        "title": "AI Groundcheck: Generate Grounding Context for AI"
+      }
+    ],
+    "configuration": {
+      "title": "AI Groundcheck",
+      "properties": {
+        "aiGroundcheck.enableOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically scan files on save"
+        },
+        "aiGroundcheck.enableOnChange": {
+          "type": "boolean",
+          "default": false,
+          "description": "Scan files as you type (may impact performance)"
+        },
+        "aiGroundcheck.severityLevel": {
+          "type": "string",
+          "enum": [
+            "error",
+            "warning",
+            "information",
+            "hint"
+          ],
+          "default": "warning",
+          "description": "Diagnostic severity for hallucination issues"
+        },
+        "aiGroundcheck.ignoredPaths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "node_modules",
+            ".git",
+            "dist",
+            "build",
+            ".next"
+          ],
+          "description": "Paths to ignore during scanning"
+        },
+        "aiGroundcheck.maxFileSize": {
+          "type": "number",
+          "default": 100000,
+          "description": "Maximum file size in bytes to scan"
+        },
+        "aiGroundcheck.supportedLanguages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "typescript",
+            "typescriptreact",
+            "javascript",
+            "javascriptreact",
+            "python",
+            "go",
+            "rust",
+            "java"
+          ],
+          "description": "Languages to scan for hallucinations"
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "aiGroundcheck",
+          "title": "AI Groundcheck",
+          "icon": "assets/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "aiGroundcheck": [
+        {
+          "id": "aiGroundcheck.issuesView",
+          "name": "Hallucination Issues"
+        },
+        {
+          "id": "aiGroundcheck.contextView",
+          "name": "Grounding Context"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "lint": "eslint src --ext ts",
+    "test": "tsc --noEmit",
+    "package": "vsce package",
+    "vscode:prepublish": "node esbuild.js --production"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "esbuild": "^0.20.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "fast-glob": "^3.3.2",
+    "picomatch": "^4.0.1"
+  }
+}
